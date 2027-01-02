@@ -1,0 +1,19 @@
+{
+	"manifest_version": 2,
+	"name": "Watch Folder",
+	"version": "1.1.1",
+	"description": "Watches a folder for new PDFs, imports them into a chosen collection, retrieves metadata, and moves the originals into an 'imported' subfolder.",
+	"author": "Nick Srnicek",
+	"icons": {
+		"48": "icon.svg",
+		"96": "icon.svg"
+	},
+	"applications": {
+		"zotero": {
+			"id": "watch-folder@srnicek.net",
+			"update_url": "https://raw.githubusercontent.com/nsrnicek/zotero-watch-folder/main/updates.json",
+			"strict_min_version": "8.999",
+			"strict_max_version": "11.*"
+		}
+	}
+}

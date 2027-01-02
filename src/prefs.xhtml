@@ -1,0 +1,42 @@
+<!-- Preferences pane fragment. Default namespace is XUL; HTML tags use the html: prefix. -->
+<vbox id="watch-folder-prefpane">
+	<groupbox>
+		<label><html:h2>Watch Folder</html:h2></label>
+
+		<vbox style="gap: .7em">
+			<checkbox id="watch-folder-enabled" label="Watch a folder for new PDFs"/>
+
+			<hbox align="center" style="gap: .5em">
+				<html:label for="watch-folder-path" style="min-width: 8em">Folder</html:label>
+				<html:input type="text" id="watch-folder-path" readonly="readonly"
+					placeholder="No folder selected" style="flex: 1"/>
+				<button id="watch-folder-choose" label="Choose…"/>
+			</hbox>
+
+			<hbox align="center" style="gap: .5em">
+				<html:label for="watch-folder-collection" style="min-width: 8em">Add to collection</html:label>
+				<menulist id="watch-folder-collection" native="true" flex="1">
+					<menupopup/>
+				</menulist>
+			</hbox>
+
+			<hbox align="center" style="gap: .5em">
+				<html:label for="watch-folder-interval" style="min-width: 8em">Check every</html:label>
+				<html:input type="number" id="watch-folder-interval" min="5" max="3600" style="width: 5em"/>
+				<html:label>seconds</html:label>
+			</hbox>
+
+			<checkbox id="watch-folder-recognize"
+				label="Retrieve metadata for each PDF after importing it"/>
+		</vbox>
+	</groupbox>
+
+	<groupbox>
+		<hbox align="center" style="gap: .8em">
+			<button id="watch-folder-scan" label="Scan now"/>
+			<description id="watch-folder-status"/>
+		</hbox>
+		<description style="opacity: .75">Originals are moved into an “imported” subfolder of
+			the watch folder once they have been added to Zotero.</description>
+	</groupbox>
+</vbox>
