@@ -1,0 +1,52 @@
+name: Release
+
+# A push to main with a new version in src/manifest.json builds the plugin, publishes
+# it as a GitHub release and updates updates.json, which installed copies check.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check and build
+        run: |
+          for f in src/*.js; do node --check "$f"; done
+          python3 build.py
+          echo "VERSION=$(jq -r .version src/manifest.json)" >> "$GITHUB_ENV"
+
+      - name: Publish release if this version is new
+        run: |
+          if gh release view "v$VERSION" > /dev/null 2>&1; then
+            git diff --quiet "v$VERSION" HEAD -- src ||
+              echo "::warning::src/ has changed since v$VERSION. Raise the version in src/manifest.json to release it."
+          else
+            gh release create "v$VERSION" "dist/watch-folder-$VERSION.xpi" \
+              --target "$GITHUB_SHA" --title "Watch Folder $VERSION" --generate-notes
+          fi
+
+      - name: Point updates.json at the release
+        run: |
+          gh release download "v$VERSION" --pattern '*.xpi' --dir released
+          python3 build.py updates "released/watch-folder-$VERSION.xpi"
+          git diff --quiet -- updates.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Point updates.json at $VERSION" -- updates.json
+          git pull --rebase
+          git push
