@@ -4,7 +4,7 @@
 			"updates": [
 				{
 					"version": "1.1.1",
-					"update_link": "https://raw.githubusercontent.com/nsrnicek/zotero-watch-folder/main/watch-folder-1.1.1.xpi",
+					"update_link": "https://github.com/nsrnicek/zotero-watch-folder/releases/download/v1.1.1/watch-folder-1.1.1.xpi",
 					"update_hash": "sha256:983b6f0ece5a6bd086663362512965730b73df8d25fac2b221dc5f11ffa253ed",
 					"applications": {
 						"zotero": {
